@@ -1,9 +1,6 @@
 Class {
 	#name : 'FASTAngularImporter',
 	#superclass : 'TSFASTAbstractImporter',
-	#instVars : [
-		'representations'
-	],
 	#category : 'FAST-Angular-Tools',
 	#package : 'FAST-Angular-Tools'
 }
