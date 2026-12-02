@@ -6752,6 +6752,334 @@ FASTAngularImporterTest >> testGeneratedEventBindingWithMutipleExpressions [
 ]
 
 { #category : 'tests' }
+FASTAngularImporterTest >> testGeneratedExGenByAIDoctype [
+	<generated>
+	"Generated as regression test by TSFASTImporterTestGenerator>>#generateTestNamed:fromCode:protocol:
+	Regenerate executing: 	self regenerateTest: #testGeneratedExGenByAIDoctype 	"
+
+	self parse: '<!DOCTYPE html>
+<p>hi</p>
+'.
+
+	self assert: (fast allWithType: FASTAngularDoctype) size equals: 1.
+	self assert: (fast allWithType: FASTAngularDocument) size equals: 1.
+	self assert: (fast allWithType: FASTAngularElement) size equals: 1.
+	self assert: (fast allWithType: FASTAngularEndTag) size equals: 1.
+	self assert: (fast allWithType: FASTAngularStartTag) size equals: 1.
+	self assert: (fast allWithType: FASTAngularTagName) size equals: 2.
+	self assert: (fast allWithType: FASTAngularText) size equals: 1.
+
+	stack push: fast rootEntities anyOne.
+	self assert: self topEntity sourceCode equals: '<!DOCTYPE html>
+<p>hi</p>
+' withPlatformLineEndings.
+	self assert: (self topEntity isOfType: FASTAngularDocument).
+	self assert: (self topEntity isOfType: FamixTHasImmediateSource).
+	self assert: (self topEntity isOfType: FamixTSourceAnchor).
+	
+	"Testing value of multivalued relation genericChildren"
+	self assert: self topEntity genericChildren size equals: 2.
+	
+		stack push: (stack top genericChildren at: 1).
+		self assert: self topEntity sourceCode equals: '<!DOCTYPE html>'.
+		self assert: (self topEntity isOfType: FASTAngularDoctype).
+		stack pop.
+	
+		stack push: (stack top genericChildren at: 2).
+		self assert: self topEntity sourceCode equals: '<p>hi</p>'.
+		self assert: (self topEntity isOfType: FASTAngularElement).
+		
+		"Testing value of multivalued relation genericChildren"
+		self assert: self topEntity genericChildren size equals: 3.
+		
+			stack push: (stack top genericChildren at: 1).
+			self assert: self topEntity sourceCode equals: '<p>'.
+			self assert: (self topEntity isOfType: FASTAngularStartTag).
+			
+			"Testing value of multivalued relation childrenNodes"
+			self assert: self topEntity childrenNodes size equals: 1.
+			
+				stack push: (stack top childrenNodes at: 1).
+				self assert: self topEntity sourceCode equals: 'p'.
+				self assert: (self topEntity isOfType: FASTAngularTagName).
+				stack pop.
+			stack pop.
+		
+			stack push: (stack top genericChildren at: 2).
+			self assert: self topEntity sourceCode equals: 'hi'.
+			self assert: (self topEntity isOfType: FASTAngularText).
+			stack pop.
+		
+			stack push: (stack top genericChildren at: 3).
+			self assert: self topEntity sourceCode equals: '</p>'.
+			self assert: (self topEntity isOfType: FASTAngularEndTag).
+			
+			"Testing value of monovalue relation childrenNode"
+			self assert: self topEntity childrenNode isNotNil.
+
+				stack push: self topEntity childrenNode.
+				self assert: self topEntity sourceCode equals: 'p'.
+				self assert: (self topEntity isOfType: FASTAngularTagName).
+				stack pop.
+			stack pop.
+		stack pop.
+	self assert: self topEntity source equals: '<!DOCTYPE html>
+<p>hi</p>
+' withPlatformLineEndings
+]
+
+{ #category : 'tests' }
+FASTAngularImporterTest >> testGeneratedExGenByAIHTMLComment [
+	<generated>
+	"Generated as regression test by TSFASTImporterTestGenerator>>#generateTestNamed:fromCode:protocol:
+	Regenerate executing: 	self regenerateTest: #testGeneratedExGenByAIHTMLComment 	"
+
+	self parse: '<!-- note -->
+<p>hi</p>
+'.
+
+	self assert: (fast allWithType: FASTAngularComment) size equals: 1.
+	self assert: (fast allWithType: FASTAngularDocument) size equals: 1.
+	self assert: (fast allWithType: FASTAngularElement) size equals: 1.
+	self assert: (fast allWithType: FASTAngularEndTag) size equals: 1.
+	self assert: (fast allWithType: FASTAngularStartTag) size equals: 1.
+	self assert: (fast allWithType: FASTAngularTagName) size equals: 2.
+	self assert: (fast allWithType: FASTAngularText) size equals: 1.
+
+	stack push: fast rootEntities anyOne.
+	self assert: self topEntity sourceCode equals: '<!-- note -->
+<p>hi</p>
+' withPlatformLineEndings.
+	self assert: (self topEntity isOfType: FASTAngularDocument).
+	self assert: (self topEntity isOfType: FamixTHasImmediateSource).
+	self assert: (self topEntity isOfType: FamixTSourceAnchor).
+	
+	"Testing value of multivalued relation genericChildren"
+	self assert: self topEntity genericChildren size equals: 2.
+	
+		stack push: (stack top genericChildren at: 1).
+		self assert: self topEntity sourceCode equals: '<!-- note -->'.
+		self assert: (self topEntity isOfType: FASTAngularComment).
+		stack pop.
+	
+		stack push: (stack top genericChildren at: 2).
+		self assert: self topEntity sourceCode equals: '<p>hi</p>'.
+		self assert: (self topEntity isOfType: FASTAngularElement).
+		
+		"Testing value of multivalued relation genericChildren"
+		self assert: self topEntity genericChildren size equals: 3.
+		
+			stack push: (stack top genericChildren at: 1).
+			self assert: self topEntity sourceCode equals: '<p>'.
+			self assert: (self topEntity isOfType: FASTAngularStartTag).
+			
+			"Testing value of multivalued relation childrenNodes"
+			self assert: self topEntity childrenNodes size equals: 1.
+			
+				stack push: (stack top childrenNodes at: 1).
+				self assert: self topEntity sourceCode equals: 'p'.
+				self assert: (self topEntity isOfType: FASTAngularTagName).
+				stack pop.
+			stack pop.
+		
+			stack push: (stack top genericChildren at: 2).
+			self assert: self topEntity sourceCode equals: 'hi'.
+			self assert: (self topEntity isOfType: FASTAngularText).
+			stack pop.
+		
+			stack push: (stack top genericChildren at: 3).
+			self assert: self topEntity sourceCode equals: '</p>'.
+			self assert: (self topEntity isOfType: FASTAngularEndTag).
+			
+			"Testing value of monovalue relation childrenNode"
+			self assert: self topEntity childrenNode isNotNil.
+
+				stack push: self topEntity childrenNode.
+				self assert: self topEntity sourceCode equals: 'p'.
+				self assert: (self topEntity isOfType: FASTAngularTagName).
+				stack pop.
+			stack pop.
+		stack pop.
+	self assert: self topEntity source equals: '<!-- note -->
+<p>hi</p>
+' withPlatformLineEndings
+]
+
+{ #category : 'tests' }
+FASTAngularImporterTest >> testGeneratedExGenByAIScriptElement [
+	<generated>
+	"Generated as regression test by TSFASTImporterTestGenerator>>#generateTestNamed:fromCode:protocol:
+	Regenerate executing: 	self regenerateTest: #testGeneratedExGenByAIScriptElement 	"
+
+	self parse: '<script>let x = 1;</script>
+'.
+
+	self assert: (fast allWithType: FASTAngularDocument) size equals: 1.
+	self assert: (fast allWithType: FASTAngularEndTag) size equals: 1.
+	self assert: (fast allWithType: FASTAngularRawText) size equals: 1.
+	self assert: (fast allWithType: FASTAngularScriptElement) size equals: 1.
+	self assert: (fast allWithType: FASTAngularStartTag) size equals: 1.
+	self assert: (fast allWithType: FASTAngularTagName) size equals: 2.
+
+	stack push: fast rootEntities anyOne containedEntities first.
+	self assert: self topEntity sourceCode equals: '<script>let x = 1;</script>'.
+	self assert: (self topEntity isOfType: FASTAngularScriptElement).
+	
+	"Testing value of multivalued relation childrenNodes"
+	self assert: self topEntity childrenNodes size equals: 3.
+	
+		stack push: (stack top childrenNodes at: 1).
+		self assert: self topEntity sourceCode equals: '<script>'.
+		self assert: (self topEntity isOfType: FASTAngularStartTag).
+		
+		"Testing value of multivalued relation childrenNodes"
+		self assert: self topEntity childrenNodes size equals: 1.
+		
+			stack push: (stack top childrenNodes at: 1).
+			self assert: self topEntity sourceCode equals: 'script'.
+			self assert: (self topEntity isOfType: FASTAngularTagName).
+			stack pop.
+		stack pop.
+	
+		stack push: (stack top childrenNodes at: 2).
+		self assert: self topEntity sourceCode equals: 'let x = 1;'.
+		self assert: (self topEntity isOfType: FASTAngularRawText).
+		stack pop.
+	
+		stack push: (stack top childrenNodes at: 3).
+		self assert: self topEntity sourceCode equals: '</script>'.
+		self assert: (self topEntity isOfType: FASTAngularEndTag).
+		
+		"Testing value of monovalue relation childrenNode"
+		self assert: self topEntity childrenNode isNotNil.
+
+			stack push: self topEntity childrenNode.
+			self assert: self topEntity sourceCode equals: 'script'.
+			self assert: (self topEntity isOfType: FASTAngularTagName)
+]
+
+{ #category : 'tests' }
+FASTAngularImporterTest >> testGeneratedExGenByAIStyleElement [
+	<generated>
+	"Generated as regression test by TSFASTImporterTestGenerator>>#generateTestNamed:fromCode:protocol:
+	Regenerate executing: 	self regenerateTest: #testGeneratedExGenByAIStyleElement 	"
+
+	self parse: '<style>p { color: red; }</style>
+'.
+
+	self assert: (fast allWithType: FASTAngularDocument) size equals: 1.
+	self assert: (fast allWithType: FASTAngularEndTag) size equals: 1.
+	self assert: (fast allWithType: FASTAngularRawText) size equals: 1.
+	self assert: (fast allWithType: FASTAngularStartTag) size equals: 1.
+	self assert: (fast allWithType: FASTAngularStyleElement) size equals: 1.
+	self assert: (fast allWithType: FASTAngularTagName) size equals: 2.
+
+	stack push: fast rootEntities anyOne containedEntities first.
+	self assert: self topEntity sourceCode equals: '<style>p { color: red; }</style>'.
+	self assert: (self topEntity isOfType: FASTAngularStyleElement).
+	
+	"Testing value of multivalued relation childrenNodes"
+	self assert: self topEntity childrenNodes size equals: 3.
+	
+		stack push: (stack top childrenNodes at: 1).
+		self assert: self topEntity sourceCode equals: '<style>'.
+		self assert: (self topEntity isOfType: FASTAngularStartTag).
+		
+		"Testing value of multivalued relation childrenNodes"
+		self assert: self topEntity childrenNodes size equals: 1.
+		
+			stack push: (stack top childrenNodes at: 1).
+			self assert: self topEntity sourceCode equals: 'style'.
+			self assert: (self topEntity isOfType: FASTAngularTagName).
+			stack pop.
+		stack pop.
+	
+		stack push: (stack top childrenNodes at: 2).
+		self assert: self topEntity sourceCode equals: 'p { color: red; }'.
+		self assert: (self topEntity isOfType: FASTAngularRawText).
+		stack pop.
+	
+		stack push: (stack top childrenNodes at: 3).
+		self assert: self topEntity sourceCode equals: '</style>'.
+		self assert: (self topEntity isOfType: FASTAngularEndTag).
+		
+		"Testing value of monovalue relation childrenNode"
+		self assert: self topEntity childrenNode isNotNil.
+
+			stack push: self topEntity childrenNode.
+			self assert: self topEntity sourceCode equals: 'style'.
+			self assert: (self topEntity isOfType: FASTAngularTagName)
+]
+
+{ #category : 'tests' }
+FASTAngularImporterTest >> testGeneratedExGenByAIUnmatchedEndTag [
+	<generated>
+	"Generated as regression test by TSFASTImporterTestGenerator>>#generateTestNamed:fromCode:protocol:
+	Regenerate executing: 	self regenerateTest: #testGeneratedExGenByAIUnmatchedEndTag 	"
+
+	self parse: '<div>text</span></div>
+'.
+
+	self assert: (fast allWithType: FASTAngularDocument) size equals: 1.
+	self assert: (fast allWithType: FASTAngularElement) size equals: 1.
+	self assert: (fast allWithType: FASTAngularEndTag) size equals: 1.
+	self assert: (fast allWithType: FASTAngularErroneousEndTag) size equals: 1.
+	self assert: (fast allWithType: FASTAngularErroneousEndTagName) size equals: 1.
+	self assert: (fast allWithType: FASTAngularStartTag) size equals: 1.
+	self assert: (fast allWithType: FASTAngularTagName) size equals: 2.
+	self assert: (fast allWithType: FASTAngularText) size equals: 1.
+
+	stack push: fast rootEntities anyOne containedEntities first.
+	self assert: self topEntity sourceCode equals: '<div>text</span></div>'.
+	self assert: (self topEntity isOfType: FASTAngularElement).
+	
+	"Testing value of multivalued relation genericChildren"
+	self assert: self topEntity genericChildren size equals: 4.
+	
+		stack push: (stack top genericChildren at: 1).
+		self assert: self topEntity sourceCode equals: '<div>'.
+		self assert: (self topEntity isOfType: FASTAngularStartTag).
+		
+		"Testing value of multivalued relation childrenNodes"
+		self assert: self topEntity childrenNodes size equals: 1.
+		
+			stack push: (stack top childrenNodes at: 1).
+			self assert: self topEntity sourceCode equals: 'div'.
+			self assert: (self topEntity isOfType: FASTAngularTagName).
+			stack pop.
+		stack pop.
+	
+		stack push: (stack top genericChildren at: 2).
+		self assert: self topEntity sourceCode equals: 'text'.
+		self assert: (self topEntity isOfType: FASTAngularText).
+		stack pop.
+	
+		stack push: (stack top genericChildren at: 3).
+		self assert: self topEntity sourceCode equals: '</span>'.
+		self assert: (self topEntity isOfType: FASTAngularErroneousEndTag).
+		
+		"Testing value of monovalue relation childrenNode"
+		self assert: self topEntity childrenNode isNotNil.
+
+			stack push: self topEntity childrenNode.
+			self assert: self topEntity sourceCode equals: 'span'.
+			self assert: (self topEntity isOfType: FASTAngularErroneousEndTagName).
+			stack pop.
+		stack pop.
+	
+		stack push: (stack top genericChildren at: 4).
+		self assert: self topEntity sourceCode equals: '</div>'.
+		self assert: (self topEntity isOfType: FASTAngularEndTag).
+		
+		"Testing value of monovalue relation childrenNode"
+		self assert: self topEntity childrenNode isNotNil.
+
+			stack push: self topEntity childrenNode.
+			self assert: self topEntity sourceCode equals: 'div'.
+			self assert: (self topEntity isOfType: FASTAngularTagName)
+]
+
+{ #category : 'tests' }
 FASTAngularImporterTest >> testGeneratedExponentiation [
 	<generated>
 	"Generated as regression test by TSFASTImporterTestGenerator>>#generateTestNamed:fromCode:protocol:
